@@ -128,30 +128,30 @@ class DTC : public DTC_Registers
 	/// boundary (about 25 ns each, ~0.1 us per call), negligible against the ~60 us a DMA buffer takes.
 	struct EVBReadProfile
 	{
-		uint64_t calls{0};             ///< GetEVBDataAsEvents calls
-		uint64_t callsWithData{0};     ///< calls where read_data returned a buffer
-		uint64_t recordsExtracted{0};  ///< subevent records validated and staged (Step 4)
-		uint64_t timeoutScanNs{0};     ///< Step 0: open-tag timeout / overflow scan
-		uint64_t readDataNs{0};        ///< Step 1: device read_data (includes waiting up to 1 ms when idle)
+		uint64_t calls{0};               ///< GetEVBDataAsEvents calls
+		uint64_t callsWithData{0};       ///< calls where read_data returned a buffer
+		uint64_t recordsExtracted{0};    ///< subevent records validated and staged (Step 4)
+		uint64_t timeoutScanNs{0};       ///< Step 0: open-tag timeout / overflow scan
+		uint64_t readDataNs{0};          ///< Step 1: device read_data (includes waiting up to 1 ms when idle)
 		uint64_t readDataWithDataNs{0};  ///< Step 1: the part of readDataNs spent in calls that returned a buffer (rest = calls that timed out empty)
-		uint64_t chunkWalkNs{0};       ///< Step 3: FAFA chunk walk incl. copy into per-source reassembly
-		uint64_t registerReadNs{0};    ///< Step 2b: dest-node count and local MAC reads, once per run
-		uint64_t recordScanNs{0};      ///< Step 4b: record framing, split join, header consistency, pre-parse checks
-		uint64_t subeventSetupNs{0};   ///< Step 4c: per-record DTC_Event alloc + memcpy + SetupEvent + IsCorrupt
-		uint64_t stagingNs{0};         ///< Step 4d: last-good copy, per-tag staging copy, reassembly erase
-		uint64_t eventReleaseNs{0};    ///< Step 5: assemble N-subevent event, SetupEvent, release
+		uint64_t chunkWalkNs{0};         ///< Step 3: FAFA chunk walk incl. copy into per-source reassembly
+		uint64_t registerReadNs{0};      ///< Step 2b: dest-node count and local MAC reads, once per run
+		uint64_t recordScanNs{0};        ///< Step 4b: record framing, split join, header consistency, pre-parse checks
+		uint64_t subeventSetupNs{0};     ///< Step 4c: per-record DTC_Event alloc + memcpy + SetupEvent + IsCorrupt
+		uint64_t stagingNs{0};           ///< Step 4d: last-good copy, per-tag staging copy, reassembly erase
+		uint64_t eventReleaseNs{0};      ///< Step 5: assemble N-subevent event, SetupEvent, release
 		// the parts of Step 4d (they add up to stagingNs)
-		uint64_t stagingTagLookupNs{0};       ///< find or create the open tag entry, first arrival time, duplicate check
-		uint64_t stagingSubeventCopyNs{0};    ///< append the subevent to the tag's event buffer (first subevent of a tag also allocates the buffer)
-		uint64_t stagingReassemblyEraseNs{0}; ///< erase the record from the front of the per-source reassembly buffer
+		uint64_t stagingTagLookupNs{0};        ///< find or create the open tag entry, first arrival time, duplicate check
+		uint64_t stagingSubeventCopyNs{0};     ///< append the subevent to the tag's event buffer (first subevent of a tag also allocates the buffer)
+		uint64_t stagingReassemblyEraseNs{0};  ///< erase the record from the front of the per-source reassembly buffer
 		// the parts of Step 5 (they add up to eventReleaseNs)
-		uint64_t releaseCheckAndSizeNs{0};    ///< oldest tag complete?, ordering check
-		uint64_t releaseEventAllocateNs{0};   ///< make_shared<DTC_Event>(event buffer): the event object takes over the buffer, no copy
-		uint64_t releaseEventCopyNs{0};       ///< fill the event header at the front of the event buffer
-		uint64_t releaseSetupEventNs{0};      ///< DTC_Event::SetupEvent (parse of all subevents and ROC headers) and IsCorrupt
-		uint64_t releaseOutputAndFreeNs{0};   ///< push to the output and erase the tag entry
-		uint64_t releaseBufferNs{0};   ///< read_release of the DMA buffer (RAII on return)
-		uint64_t totalNs{0};           ///< whole call, entry to return
+		uint64_t releaseCheckAndSizeNs{0};   ///< oldest tag complete?, ordering check
+		uint64_t releaseEventAllocateNs{0};  ///< make_shared<DTC_Event>(event buffer): the event object takes over the buffer, no copy
+		uint64_t releaseEventCopyNs{0};      ///< fill the event header at the front of the event buffer
+		uint64_t releaseSetupEventNs{0};     ///< DTC_Event::SetupEvent (parse of all subevents and ROC headers) and IsCorrupt
+		uint64_t releaseOutputAndFreeNs{0};  ///< push to the output and erase the tag entry
+		uint64_t releaseBufferNs{0};         ///< read_release of the DMA buffer (RAII on return)
+		uint64_t totalNs{0};                 ///< whole call, entry to return
 	};
 	const EVBReadProfile& GetEVBReadProfile() const { return evbReadProfile_; }
 	std::string           FormatEVBReadProfile() const;  ///< one line per step: ms, share of call time, per-call / per-record cost
@@ -189,8 +189,8 @@ class DTC : public DTC_Registers
 		evbLastTagSeen_         = 0;
 		evbLowestTagSeen_       = 0;
 		evbHighestTagSeen_      = 0;
-		evbReadProfile_    = EVBReadProfile{};
-		evbSourcesKnown_   = false;
+		evbReadProfile_         = EVBReadProfile{};
+		evbSourcesKnown_        = false;
 	}
 
 	/// <summary>
@@ -487,23 +487,23 @@ class DTC : public DTC_Registers
 		uint64_t subeventBytesRemaining{0};  ///< subevent bytes still to come in later records (split subevents)
 		bool     streamLost{false};          ///< a header was cut by a chunk edge or a count was bad: no longer followed
 	};
-	std::vector<EVBTagTrackOfSource>                       evbTagTrackOfSource_ = std::vector<EVBTagTrackOfSource>(256);
-	uint64_t                                               evbSubeventHeadersSeen_{0};
-	uint64_t                                               evbFirstTagSeen_{0};
-	uint64_t                                               evbLastTagSeen_{0};
-	uint64_t                                               evbLowestTagSeen_{0};
-	uint64_t                                               evbHighestTagSeen_{0};
-	EVBReadProfile                                         evbReadProfile_;
-	uint8_t                                                evbNumSources_{1};
-	bool                                                   evbSourcesKnown_{false};
-	uint8_t                                                evbLocalMac_{0};
-	bool                                                   evbHaveReleasedTag_{false};
-	uint64_t                                               evbLastReleasedTag_{0};
-	uint64_t                                               evbEventsReleased_{0};
-	uint64_t                                               evbChunksParsed_{0};
-	std::vector<uint64_t>                                  evbRemoteChunkSizeHistogram_ = std::vector<uint64_t>(8192, 0);
-	uint64_t                                               evbFramingErrors_{0};
-	uint64_t                                               evbSplitSubeventsJoined_{0};
+	std::vector<EVBTagTrackOfSource> evbTagTrackOfSource_ = std::vector<EVBTagTrackOfSource>(256);
+	uint64_t                         evbSubeventHeadersSeen_{0};
+	uint64_t                         evbFirstTagSeen_{0};
+	uint64_t                         evbLastTagSeen_{0};
+	uint64_t                         evbLowestTagSeen_{0};
+	uint64_t                         evbHighestTagSeen_{0};
+	EVBReadProfile                   evbReadProfile_;
+	uint8_t                          evbNumSources_{1};
+	bool                             evbSourcesKnown_{false};
+	uint8_t                          evbLocalMac_{0};
+	bool                             evbHaveReleasedTag_{false};
+	uint64_t                         evbLastReleasedTag_{0};
+	uint64_t                         evbEventsReleased_{0};
+	uint64_t                         evbChunksParsed_{0};
+	std::vector<uint64_t>            evbRemoteChunkSizeHistogram_ = std::vector<uint64_t>(8192, 0);
+	uint64_t                         evbFramingErrors_{0};
+	uint64_t                         evbSplitSubeventsJoined_{0};
 
 	uint8_t lastDTCErrorBitsValue_ = 0;
 };

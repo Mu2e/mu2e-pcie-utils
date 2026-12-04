@@ -2427,7 +2427,7 @@ uint8_t DTCLib::DTC_Registers::ReadEVBLoopbackCalibratedOffset(std::optional<uin
 uint32_t DTCLib::DTC_Registers::SetEVBLoopbackCalibratedOffset(uint8_t loopbackCalibratedOffset)
 {
 	uint32_t regVal = ReadRegister_(DTC_Register_EVBPacketControl);
-	regVal          = (regVal & 0xFFFFFF00u) | loopbackCalibratedOffset;
+	regVal = (regVal & 0xFFFFFF00u) | loopbackCalibratedOffset;
 	WriteRegister_(regVal, DTC_Register_EVBPacketControl);
 	return ReadRegister_(DTC_Register_EVBPacketControl);
 }
@@ -2545,7 +2545,7 @@ uint32_t DTCLib::DTC_Registers::ReadEVBStats(DTC_EVBStatsType type, uint8_t dtc_
 std::vector<int32_t> DTCLib::DTC_Registers::ReadEVBStatsRow(DTC_EVBStatsType type)
 {
 	std::vector<int32_t> rowValues;
-	const uint8_t        numberOfNodes = ReadEVBNumberOfDestinationNodes();
+	const uint8_t numberOfNodes = ReadEVBNumberOfDestinationNodes();
 	for (uint8_t nodeIndex = 0; nodeIndex < numberOfNodes && nodeIndex < (1 << DTC_EVBStatsType_BRAM_TYPE_SIZE); ++nodeIndex)
 		rowValues.push_back(static_cast<int32_t>(ReadEVBStats(type, nodeIndex)));
 	return rowValues;
@@ -8261,7 +8261,7 @@ bool DTCLib::DTC_Registers::EVBRxBadEndHasRefusedWholeFrames(uint32_t designDate
 {
 	// hw agent 2026-11-09: compare the low 28 bits of 0x9004 (the top nibble is the flavor, d or e).
 	// Bit 7 is the 6-ROC flag, so compare without it too, as the retransmission check does.
-	constexpr uint32_t comparableBits     = 0x0FFFFF7Fu;
+	constexpr uint32_t comparableBits = 0x0FFFFF7Fu;
 	constexpr uint32_t lastOldLayoutBuild = 0xd6110995u;
 	return (designDate & comparableBits) > (lastOldLayoutBuild & comparableBits);
 }  // end EVBRxBadEndHasRefusedWholeFrames()
@@ -8831,7 +8831,7 @@ void DTCLib::DTC_Registers::VerifyRegisterWrite_(const CFOandDTC_Register& addre
 				break;
 
 			default:;  // do direct comparison of each bit
-		}              // end readback verification address case handling
+		}  // end readback verification address case handling
 
 		if (readbackValue != dataToWrite)
 		{

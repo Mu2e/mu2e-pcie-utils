@@ -18,7 +18,7 @@
 
 #include "xdma_hw.h" /* struct BuffDesc */
 
-#include "trace.h" /* TRACE */
+#include "TRACE/trace.h" /* TRACE */
 
 #include "mu2e_event.h"
 #include "mu2e_fs.h" /* mu2e_ioctl prototype */

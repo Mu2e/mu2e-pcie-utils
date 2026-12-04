@@ -10,7 +10,7 @@ const char *rev = "$Revision: 1.23 $$Date: 2012/01/23 15:32:40 $";
 #include <stdio.h>   // printf
 #include <stdlib.h>  // setenv
 
-#include "trace.h"  // TRACE
+#include "TRACE/trace.h"  // TRACE
 
 #include "pcidevl_ioctl.h"
 

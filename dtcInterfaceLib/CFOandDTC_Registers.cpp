@@ -768,7 +768,7 @@ bool DTCLib::CFOandDTC_Registers::CFOandDTCVerifyRegisterWrite_(const CFOandDTC_
 				break;
 
 			default:;  // do direct comparison of each bit
-		}              // end readback verification address case handling
+		}  // end readback verification address case handling
 
 		if (isCoreRegister && readbackValue != dataToWrite)
 		{
