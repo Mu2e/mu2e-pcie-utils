@@ -3366,7 +3366,7 @@ void CFOLib::CFO_Registers::VerifyRegisterWrite_(const CFOandDTC_Register& addre
 				break;
 
 			default:;  // do direct comparison of each bit
-		}              // end readback verification address case handling
+		}  // end readback verification address case handling
 
 		if (readbackValue != dataToWrite)
 		{

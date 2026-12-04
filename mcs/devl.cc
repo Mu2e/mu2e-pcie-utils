@@ -12,7 +12,7 @@
 #include <unistd.h>  /* getopt */
 
 #include "pcidevl_ioctl.h"
-#include "trace.h"  // TRACE
+#include "TRACE/trace.h"  // TRACE
 
 #define USAGE \
 	"\

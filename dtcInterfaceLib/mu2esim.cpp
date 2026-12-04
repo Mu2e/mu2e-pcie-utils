@@ -201,7 +201,7 @@ int mu2esim::read_data(int chn, void **buffer, int tmo_ms)
 					*((uint16_t *)(&(ptr[5 * 2]))) = 0;                             // tag.GetEventWindowTag(true)>>32; //packet count
 
 					ptr += 16 * 1 + 16 * packets_this_roc;  // move ptr past ROC header + data
-				}                                           // end ROC loop
+				}  // end ROC loop
 
 				memcpy(dmaData_[chn][swIdx_[chn]], &size, sizeof(uint64_t));
 				bytesReturned = size;
@@ -703,7 +703,7 @@ void mu2esim::dcsPacketSimulator_(DTCLib::DTC_DCSRequestPacket in, DTCLib::DTC_L
 
 void mu2esim::updateFakeTemperature_(DTCLib::DTC_Link_ID rocLink)
 {
-	uint16_t& temperatureValue = rocRegisters_[rocLink][fakeTemperatureRocAddress_];
+	uint16_t &temperatureValue = rocRegisters_[rocLink][fakeTemperatureRocAddress_];
 	if (temperatureValue == 0)  // never read or written yet
 	{
 		temperatureValue = fakeTemperatureStartValue_;
