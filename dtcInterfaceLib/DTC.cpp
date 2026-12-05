@@ -253,7 +253,8 @@ std::vector<std::shared_ptr<DTCLib::DTC_Event>> DTCLib::DTC::GetSubEventDataAsEv
 		int sts;
 		{
 			int retry = retries;
-			do {
+			do
+			{
 				sts = ReadBuffer(DTC_DMA_Engine_DAQ, 100 /*ms*/);
 			} while (sts <= 0 && --retry > 0);
 		}
@@ -658,7 +659,7 @@ std::vector<std::shared_ptr<DTCLib::DTC_Event>> DTCLib::DTC::GetEVBDataAsEvents(
 			size_t stagedOffset = sizeof(DTC_EventHeader);
 			while (stagedOffset + sizeof(DTC_SubEventHeader) <= pend.eventBytes->size())
 			{
-				const auto*  stagedHeader    = reinterpret_cast<const DTC_SubEventHeader*>(pend.eventBytes->data() + stagedOffset);
+				const auto* stagedHeader = reinterpret_cast<const DTC_SubEventHeader*>(pend.eventBytes->data() + stagedOffset);
 				const size_t stagedByteCount = stagedHeader->inclusive_subevent_byte_count;
 				if (stagedByteCount < sizeof(DTC_SubEventHeader) || stagedOffset + stagedByteCount > pend.eventBytes->size()) break;
 				os << " 0x" << std::hex << static_cast<int>(stagedHeader->source_dtc_id) << std::dec;
@@ -1261,8 +1262,8 @@ std::vector<std::shared_ptr<DTCLib::DTC_Event>> DTCLib::DTC::GetEVBDataAsEvents(
 				auto& pend = evbPendingTags_[tag];
 				if (pend.sourcesPresentCount == 0)
 					pend.firstArrival = std::chrono::steady_clock::now();
-				uint64_t&      sourcePresentWord = pend.sourcesPresentBits[srcId >> 6];
-				const uint64_t sourcePresentBit  = 1ull << (srcId & 63);
+				uint64_t& sourcePresentWord = pend.sourcesPresentBits[srcId >> 6];
+				const uint64_t sourcePresentBit = 1ull << (srcId & 63);
 				if (sourcePresentWord & sourcePresentBit)
 				{
 					std::stringstream ss;
@@ -1402,7 +1403,7 @@ std::string DTCLib::DTC::FormatEVBReadProfile() const
 	row("Step 1 read_data (incl. idle wait)", profile.readDataNs, profile.calls, "call");
 	row("  of which calls that got a buffer", profile.readDataWithDataNs, dataCalls, "buffer");
 	row("  of which calls that timed out empty", profile.readDataNs - profile.readDataWithDataNs,
-	    profile.calls > profile.callsWithData ? profile.calls - profile.callsWithData : 0, "call");
+		profile.calls > profile.callsWithData ? profile.calls - profile.callsWithData : 0, "call");
 	row("Step 3 FAFA chunk walk + copy", profile.chunkWalkNs, dataCalls, "buffer");
 	row("Step 2b register reads (N, MAC, once)", profile.registerReadNs, dataCalls, "buffer");
 	row("Step 4b record scan + checks", profile.recordScanNs, dataCalls, "buffer");
@@ -1508,7 +1509,25 @@ std::string DTCLib::DTC::ReadDTCErrors()
 			const char* name;
 		};
 		static const BitName ringErrorBits[] = {
-			{0, "S2C_OVF"}, {1, "INVALID_S2C"}, {2, "DCS_PEND"}, {3, "EWM_HBP"}, {4, "PLL"}, {5, "RXCDR"}, {6, "RX_OVF"}, {7, "RX_INVALID"}, {8, "DCS_TMO"}, {9, "DCS_OVF"}, {10, "CFO_TAG"}, {11, "HBP_OVF"}, {12, "OUT_OF_BAND"}, {13, "BUF_RESIDUE"}, {14, "STRAY_EWM"}, {15, "INT_EMU"}, {20, "EXT_EMU"}, {21, "WRONG_TAG_DROPPED"}, {22, "HEADERLESS_PAYLOAD"},  // 2026-11-04, see 0xA4A0.. / 0xA4C0..
+			{0, "S2C_OVF"},
+			{1, "INVALID_S2C"},
+			{2, "DCS_PEND"},
+			{3, "EWM_HBP"},
+			{4, "PLL"},
+			{5, "RXCDR"},
+			{6, "RX_OVF"},
+			{7, "RX_INVALID"},
+			{8, "DCS_TMO"},
+			{9, "DCS_OVF"},
+			{10, "CFO_TAG"},
+			{11, "HBP_OVF"},
+			{12, "OUT_OF_BAND"},
+			{13, "BUF_RESIDUE"},
+			{14, "STRAY_EWM"},
+			{15, "INT_EMU"},
+			{20, "EXT_EMU"},
+			{21, "WRONG_TAG_DROPPED"},
+			{22, "HEADERLESS_PAYLOAD"},  // 2026-11-04, see 0xA4A0.. / 0xA4C0..
 		};
 		const uint32_t errorAndStatusMask = 0x007FFFFF;
 		if ((flags & errorAndStatusMask) == 0) return "(clean)";
@@ -1617,7 +1636,7 @@ std::string DTCLib::DTC::ReadDTCErrors()
 			// position at the last mismatch (negative = words behind / repeated, positive = ahead / skipped),
 			// bit 15 = last-word check (clear = header check); [15:8] mismatches, [7:0] acks/rewinds refused.
 			const uint32_t driftField = (txRewindDiag >> 16) & 0xFFFF;
-			int            driftWords = static_cast<int>(driftField & 0x7FFF);
+			int driftWords = static_cast<int>(driftField & 0x7FFF);
 			if (driftWords & 0x4000) driftWords -= 0x8000;
 			output << "  EVB TX rewind diag (0x9268): " << hex8(txRewindDiag) << "  mismatches [15:8] = " << ((txRewindDiag >> 8) & 0xFF)
 				   << ", acks/rewinds refused [7:0] = " << (txRewindDiag & 0xFF);
@@ -1759,7 +1778,8 @@ std::vector<std::unique_ptr<DTCLib::DTC_SubEvent>> DTCLib::DTC::GetSubEventData(
 	int sts;
 	{
 		int retry = 3;
-		do {
+		do
+		{
 			sts = ReadBuffer(DTC_DMA_Engine_DAQ, 100 /*ms*/);
 		} while (sts <= 0 && --retry > 0);
 	}
@@ -3829,7 +3849,7 @@ bool DTCLib::DTC::ReadNextDAQSubEventDMA(std::vector<std::unique_ptr<DTC_SubEven
 				output.push_back(std::move(res));
 			}
 		}  // end subevent header fully in current buffer
-	}      // end primary subevent extraction loop
+	}  // end primary subevent extraction loop
 
 	DTC_TLOG(TLVL_ReadNextDAQPacket) << "ReadNextDAQSubEventDMA: RETURN " << output.size() << " SubEvents";
 	return output.size() > 0;

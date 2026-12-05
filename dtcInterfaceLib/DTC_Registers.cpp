@@ -2427,7 +2427,7 @@ uint8_t DTCLib::DTC_Registers::ReadEVBLoopbackCalibratedOffset(std::optional<uin
 uint32_t DTCLib::DTC_Registers::SetEVBLoopbackCalibratedOffset(uint8_t loopbackCalibratedOffset)
 {
 	uint32_t regVal = ReadRegister_(DTC_Register_EVBPacketControl);
-	regVal          = (regVal & 0xFFFFFF00u) | loopbackCalibratedOffset;
+	regVal = (regVal & 0xFFFFFF00u) | loopbackCalibratedOffset;
 	WriteRegister_(regVal, DTC_Register_EVBPacketControl);
 	return ReadRegister_(DTC_Register_EVBPacketControl);
 }
@@ -2545,7 +2545,7 @@ uint32_t DTCLib::DTC_Registers::ReadEVBStats(DTC_EVBStatsType type, uint8_t dtc_
 std::vector<int32_t> DTCLib::DTC_Registers::ReadEVBStatsRow(DTC_EVBStatsType type)
 {
 	std::vector<int32_t> rowValues;
-	const uint8_t        numberOfNodes = ReadEVBNumberOfDestinationNodes();
+	const uint8_t numberOfNodes = ReadEVBNumberOfDestinationNodes();
 	for (uint8_t nodeIndex = 0; nodeIndex < numberOfNodes && nodeIndex < (1 << DTC_EVBStatsType_BRAM_TYPE_SIZE); ++nodeIndex)
 		rowValues.push_back(static_cast<int32_t>(ReadEVBStats(type, nodeIndex)));
 	return rowValues;
@@ -8337,7 +8337,7 @@ uint32_t DTCLib::DTC_Registers::ReadCFOLinkEventWindowMarkerCountRaw(std::option
 void DTCLib::DTC_Registers::SetEVBLinkSERDESReset(bool assertReset)
 {
 	std::bitset<32> data = ReadRegister_(CFOandDTC_Register_SERDES_Reset);
-	data[7]              = assertReset;
+	data[7] = assertReset;
 	WriteRegister_(data.to_ulong(), CFOandDTC_Register_SERDES_Reset);
 }  // end SetEVBLinkSERDESReset()
 
@@ -8345,7 +8345,7 @@ void DTCLib::DTC_Registers::SetEVBLinkSERDESReset(bool assertReset)
 void DTCLib::DTC_Registers::SetDoForceExternalCFOSampleEdge(bool enable)
 {
 	std::bitset<32> data = ReadRegister_(CFOandDTC_Register_Control);
-	data[6]              = enable;
+	data[6] = enable;
 	WriteRegister_(data.to_ulong(), CFOandDTC_Register_Control);
 }  // end SetDoForceExternalCFOSampleEdge()
 
@@ -8354,7 +8354,7 @@ void DTCLib::DTC_Registers::SetDoForceExternalCFOSampleEdge(bool enable)
 void DTCLib::DTC_Registers::SetCFOLinkIDelayTap(uint8_t tapValue)
 {
 	uint32_t cfoLinkRegister = ReadRegister_(DTC_Register_CFOLinkErrorFlags);
-	cfoLinkRegister          = (cfoLinkRegister & ~(0x1FFu << 3)) | ((tapValue & 0x1Fu) << 3);
+	cfoLinkRegister = (cfoLinkRegister & ~(0x1FFu << 3)) | ((tapValue & 0x1Fu) << 3);
 	WriteRegister_(cfoLinkRegister, DTC_Register_CFOLinkErrorFlags);
 	cfoLinkRegister |= (1u << 8);
 	WriteRegister_(cfoLinkRegister, DTC_Register_CFOLinkErrorFlags);
@@ -8428,7 +8428,7 @@ bool DTCLib::DTC_Registers::EVBRxBadEndHasRefusedWholeFrames(uint32_t designDate
 {
 	// hw agent 2026-11-09: compare the low 28 bits of 0x9004 (the top nibble is the flavor, d or e).
 	// Bit 7 is the 6-ROC flag, so compare without it too, as the retransmission check does.
-	constexpr uint32_t comparableBits     = 0x0FFFFF7Fu;
+	constexpr uint32_t comparableBits = 0x0FFFFF7Fu;
 	constexpr uint32_t lastOldLayoutBuild = 0xd6110995u;
 	return (designDate & comparableBits) > (lastOldLayoutBuild & comparableBits);
 }  // end EVBRxBadEndHasRefusedWholeFrames()
@@ -8998,7 +8998,7 @@ void DTCLib::DTC_Registers::VerifyRegisterWrite_(const CFOandDTC_Register& addre
 				break;
 
 			default:;  // do direct comparison of each bit
-		}              // end readback verification address case handling
+		}  // end readback verification address case handling
 
 		if (readbackValue != dataToWrite)
 		{
