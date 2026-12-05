@@ -60,8 +60,8 @@ class CFO_Compiler
 	static const std::map<std::string, CFOLib::CFO_Compiler::CFO_INSTR> OP_to_CODE_TRANSLATION;
 
   public:
-	CFO_Compiler(){};
-	~CFO_Compiler(){};
+	CFO_Compiler() {};
+	~CFO_Compiler() {};
 
 	std::string             processFile(const std::string& sourceCodeFile, const std::string& binaryOutputFile);
 	const std::deque<char>& getBinaryOutput() { return output_; }

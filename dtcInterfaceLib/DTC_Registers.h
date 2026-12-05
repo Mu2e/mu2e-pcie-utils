@@ -95,32 +95,32 @@ enum DTC_Register : uint16_t
 	DTC_Register_EVBOutputHoldClocks    = 0x9240,  // clocks the output held a word the PCIe engine would not take
 	DTC_Register_EVBOutputLongestHold   = 0x9244,  // longest single hold since SoftReset, 4 ns clocks (>= 65536 = a 262 us hold)
 	DTC_Register_EVBOutputWordsAccepted = 0x9248,  // words the engine accepted; rate = delta x 8 B / (delta 0x9228 x 4 ns)
-	// Reserved - formerly... DTC_Register_TransmitByteCount_Link3 = 0x924C,
-	// Reserved - formerly... DTC_Register_TransmitByteCount_Link4 = 0x9250,
-	// Reserved - formerly... DTC_Register_TransmitByteCount_Link5 = 0x9254,
-	// Reserved - formerly... DTC_Register_TransmitByteCount_CFOLink = 0x9258,
-	DTC_Register_EVBTxHistoryStatus = 0x925C,  // hw agent 2026-10-13: [31] frozen, [30:26] first resend dest, [25:18] peer last ack seq, [9:0] entries written
-	DTC_Register_EVBSlotHealth      = 0x9260,  // hw agent 2026-10-26: [31] sticky TX-bookkeeping-empty vs slot-count>64 words for >1 us, [30:16] episodes, [15:0] staging-slot clears; SoftReset clear; two clock domains, a read can tear
-	DTC_Register_EVBRxBadEnd        = 0x9264,  // hw agent 2026-10-30: receiver bad-end verdict (sticky / count / frames dropped); SoftReset clear; layout depends on the bitfile, see EVBRxBadEnd
-	DTC_Register_EVBTxRewindDiag    = 0x9268,  // hw agent 2026-11-05 layout: [31:16] drift at last TX position mismatch (bit 15 = last-word check; [14:0] two's complement words, + skipped / - repeated), [15:8] mismatch count, [7:0] ring refusals; SoftReset clear
-	DTC_Register_EVBPatternWatch    = 0x926C,  // hw agent 2026-11-05: non-consecutive emulator payload words [31:24] at DDR write, [23:16] at ring read, [15:8] on the wire (saturating), [7:3] dest index of last wire hit, [2] write / [1] read / [0] wire sticky; SoftReset clear
-	DTC_Register_EVBRxPosGap        = 0x9270,  // hw agent 2026-11-05: [31:16] data frames refused because ahead of the next needed position (resend asked), [15:0] idle frames ahead that asked for a resend; SoftReset clear
-	DTC_Register_EVBRxRepeatRefusal = 0x9274,  // hw agent 2026-11-06 (0xd61105a3): [31:16] data frames refused as repeats (position behind what is stored), [15:8] sequence gaps in order by position, [7:0] sender restarts; SoftReset clear
+	DTC_Register_EVBRefusedFirst0       = 0x924C,  // 2026-11-10 EVB_REFUSED_FIRST_0: first refusal by the sender's DDR ring since SoftReset, word 0 ([31] resend request, [27:20] peer echo sequence, [19:0] acknowledge position); formerly TransmitByteCount_Link3
+	DTC_Register_EVBRefusedFirst1       = 0x9250,  // 2026-11-10 EVB_REFUSED_FIRST_1: first refusal, word 1 ([31] valid, [30] kind 1 = rewind / 0 = acknowledge, [28:24] channel, [19:0] ring read index); formerly TransmitByteCount_Link4
+	DTC_Register_EVBRefusedFirst2       = 0x9254,  // 2026-11-10 EVB_REFUSED_FIRST_2: first refusal, word 2 ([31:24] acknowledges refused, [19:0] ring acknowledged index); formerly TransmitByteCount_Link5
+	DTC_Register_EVBRefusedLast0        = 0x9258,  // 2026-11-10 EVB_REFUSED_LAST_0: latest refusal, word 0, same layout as DTC_Register_EVBRefusedFirst0; formerly TransmitByteCount_CFOLink
+	DTC_Register_EVBTxHistoryStatus     = 0x925C,  // hw agent 2026-10-13: [31] frozen, [30:26] first resend dest, [25:18] peer last ack seq, [9:0] entries written
+	DTC_Register_EVBSlotHealth          = 0x9260,  // hw agent 2026-10-26: [31] sticky TX-bookkeeping-empty vs slot-count>64 words for >1 us, [30:16] episodes, [15:0] staging-slot clears; SoftReset clear; two clock domains, a read can tear
+	DTC_Register_EVBRxBadEnd            = 0x9264,  // hw agent 2026-10-30: receiver bad-end verdict (sticky / count / frames dropped); SoftReset clear; layout depends on the bitfile, see EVBRxBadEnd
+	DTC_Register_EVBTxRewindDiag        = 0x9268,  // hw agent 2026-11-05 layout: [31:16] drift at last TX position mismatch (bit 15 = last-word check; [14:0] two's complement words, + skipped / - repeated), [15:8] mismatch count, [7:0] ring refusals; SoftReset clear
+	DTC_Register_EVBPatternWatch        = 0x926C,  // hw agent 2026-11-05: non-consecutive emulator payload words [31:24] at DDR write, [23:16] at ring read, [15:8] on the wire (saturating), [7:3] dest index of last wire hit, [2] write / [1] read / [0] wire sticky; SoftReset clear
+	DTC_Register_EVBRxPosGap            = 0x9270,  // hw agent 2026-11-05: [31:16] data frames refused because ahead of the next needed position (resend asked), [15:0] idle frames ahead that asked for a resend; SoftReset clear
+	DTC_Register_EVBRxRepeatRefusal     = 0x9274,  // hw agent 2026-11-06 (0xd61105a3): [31:16] data frames refused as repeats (position behind what is stored), [15:8] sequence gaps in order by position, [7:0] sender restarts; SoftReset clear
 	// Reserved - formerly... DTC_Register_TransmitPacketCount_Link2 = 0x9268,
 	// Reserved - formerly... DTC_Register_TransmitPacketCount_Link3 = 0x926C,
 	// Reserved - formerly... DTC_Register_TransmitPacketCount_Link4 = 0x9270,
 	// Reserved - formerly... DTC_Register_TransmitPacketCount_Link5 = 0x9274,
-	// Reserved - formerly... DTC_Register_TransmitPacketCount_CFOLink = 0x9278,
+	DTC_Register_EVBRefusedLast1        = 0x9278,  // 2026-11-10 EVB_REFUSED_LAST_1: latest refusal, word 1, same layout as DTC_Register_EVBRefusedFirst1; formerly TransmitPacketCount_CFOLink
 	DTC_Register_EVBLatestRewindRefusal = 0x927C,  // hw agent 2026-11-19: [31:24] rewinds refused by this sender's DDR ring since SoftReset (must be 0, stops at 0xff), [19:0] ring acknowledged index at the latest refusal
 	// 0x9280 Reserved
 	// 0x9290 Reserved
 	// 0x92A0 Reserved
-	DTC_Register_TXPRBSControl = 0x92B0,
-	DTC_Register_RXPRBSControl = 0x92B4,
-	DTC_Register_EVBMarkerDelay = 0x92B8,  // [8:0] clock marker delay in 5 ns steps, 0 to 300 (larger is stored as 300); moved here from 0x915C [7:0] (hw agent 2026-11-24)
-	DTC_Register_EVBMissingClockMarkerCount = 0x92BC,  // [31:0] read-only: clock markers this DTC found missing since SoftReset (hw agent 2026-11-23, bitfile 0xd6112399)
+	DTC_Register_TXPRBSControl               = 0x92B0,
+	DTC_Register_RXPRBSControl               = 0x92B4,
+	DTC_Register_EVBMarkerDelay              = 0x92B8,  // [8:0] clock marker delay in 5 ns steps, 0 to 300 (larger is stored as 300); moved here from 0x915C [7:0] (hw agent 2026-11-24)
+	DTC_Register_EVBMissingClockMarkerCount  = 0x92BC,  // [31:0] read-only: clock markers this DTC found missing since SoftReset (hw agent 2026-11-23, bitfile 0xd6112399)
 	DTC_Register_EventModeLookupTableControl = 0x92C0,
-	DTC_Register_EVBPlanningGap = 0x92C4,  // [9:0] gap between clock markers that the EVB sender plans its send window with, in 10GbE transmit clocks (6.206 ns), reset 254; kept through SoftReset, takes effect at the next SoftReset (hw agent 2026-11-24)
+	DTC_Register_EVBPlanningGap              = 0x92C4,  // [9:0] gap between clock markers that the EVB sender plans its send window with, in 10GbE transmit clocks (6.206 ns), reset 254; kept through SoftReset, takes effect at the next SoftReset (hw agent 2026-11-24)
 	// 0x92C8-0x92EC Reserved
 	DTC_Register_DD3TestRegister = 0x92F0,
 	// 0x92F4 Reserved
@@ -305,28 +305,27 @@ enum DTC_Register : uint16_t
 	DTC_Register_TXHeartbeatPacketCount_Link4    = 0x9660,
 	DTC_Register_TXHeartbeatPacketCount_Link5    = 0x9664,
 	DTC_Register_CFOTXHeartbeatPacketCount_Link5 = 0x9668,
-	// 0x9668 Reserved
-	// 0x966C Reserved
-	DTC_Register_RXDataHeaderPacketCount_Link0 = 0x9670,
-	DTC_Register_RXDataHeaderPacketCount_Link1 = 0x9674,
-	DTC_Register_RXDataHeaderPacketCount_Link2 = 0x9678,
-	DTC_Register_RXDataHeaderPacketCount_Link3 = 0x967C,
-	DTC_Register_RXDataHeaderPacketCount_Link4 = 0x9680,
-	DTC_Register_RXDataHeaderPacketCount_Link5 = 0x9684,
-	DTC_Register_CFOCDCDiag                    = 0x9688,
+	DTC_Register_CFOHeartbeatForwardedCount      = 0x966C,  // CFO_HB_FORWARDED_COUNT: CFO heartbeats forwarded to ROCs
+	DTC_Register_RXDataHeaderPacketCount_Link0   = 0x9670,
+	DTC_Register_RXDataHeaderPacketCount_Link1   = 0x9674,
+	DTC_Register_RXDataHeaderPacketCount_Link2   = 0x9678,
+	DTC_Register_RXDataHeaderPacketCount_Link3   = 0x967C,
+	DTC_Register_RXDataHeaderPacketCount_Link4   = 0x9680,
+	DTC_Register_RXDataHeaderPacketCount_Link5   = 0x9684,
+	DTC_Register_CFOCDCDiag                      = 0x9688,
 	// 0x968C Reserved
-	DTC_Register_RXDataPacketCount_Link0 = 0x9690,
-	DTC_Register_RXDataPacketCount_Link1 = 0x9694,
-	DTC_Register_RXDataPacketCount_Link2 = 0x9698,
-	DTC_Register_RXDataPacketCount_Link3 = 0x969C,
-	DTC_Register_RXDataPacketCount_Link4 = 0x96A0,
-	DTC_Register_RXDataPacketCount_Link5 = 0x96A4,
-	// 0x96A8 Reserved
-	// 0x96AC Reserved
-	DTC_Register_EVBDiagnosticRXPacket_Low  = 0x96B0,
-	DTC_Register_EVBDiagnosticRXPacket_High = 0x96B4,
-	DTC_Register_EventModeLookupTableStart  = 0xA000,
-	DTC_Register_EventModeLookupTableEnd    = 0xA3FC,
+	DTC_Register_RXDataPacketCount_Link0          = 0x9690,
+	DTC_Register_RXDataPacketCount_Link1          = 0x9694,
+	DTC_Register_RXDataPacketCount_Link2          = 0x9698,
+	DTC_Register_RXDataPacketCount_Link3          = 0x969C,
+	DTC_Register_RXDataPacketCount_Link4          = 0x96A0,
+	DTC_Register_RXDataPacketCount_Link5          = 0x96A4,
+	DTC_Register_CFOHeartbeatCRCFailCount         = 0x96A8,  // CFO_HB_CRCFAIL_COUNT: CFO heartbeats dropped on CRC mismatch
+	DTC_Register_CFOHeartbeatParseIncompleteCount = 0x96AC,  // CFO_HB_PARSEINCOMPLETE_COUNT: CFO heartbeats whose parse never completed
+	DTC_Register_EVBDiagnosticRXPacket_Low        = 0x96B0,
+	DTC_Register_EVBDiagnosticRXPacket_High       = 0x96B4,
+	DTC_Register_EventModeLookupTableStart        = 0xA000,
+	DTC_Register_EventModeLookupTableEnd          = 0xA3FC,
 
 	DTC_Register_RXDataDiagnosticFIFO_Link0 = 0x96D0,
 	DTC_Register_RXDataDiagnosticFIFO_Link1 = 0x96D4,
@@ -1281,24 +1280,57 @@ class DTC_Registers : public CFOandDTC_Registers
 	uint32_t    ReadEVBHighLevelCounters3(std::optional<uint32_t> val = std::nullopt);  // 0x920C raw
 	// EVB3 self-chunk cap (0x9178) and stall-time counters (0x9210-0x9228)
 	uint16_t ReadEVBLocalChunkCap(std::optional<uint32_t> val = std::nullopt);
-	void     SetEVBLocalChunkCap(uint16_t words);                                    // [15:0]; upper half kept
-	bool     ReadEVBSecondCreditRead(std::optional<uint32_t> val = std::nullopt);    // 0x9178 bit 16 (hw agent 2026-11-19): sender reads its send credit again inside its window when it has run out
-	void     SetEVBSecondCreditRead(bool enable);                                    // 0x9178 bit 16; all other bits kept
-	uint32_t ReadEVBLocalChunkCapRegister();                                         // 0x9178 raw
-	bool     ReadEVBShortLastFrame(std::optional<uint32_t> val = std::nullopt);      // 0x9178 bit 17 (hw agent 2026-11-20, bitfile 0xd6112095): a data frame that no longer fits the end of the sender's window is cut to what fits and sent
-	bool     ReadEVBMeasuredWindow(std::optional<uint32_t> val = std::nullopt);      // 0x9178 bit 18 (hw agent 2026-11-20, bitfile 0xd6112095): sender times its window from the measured clock marker spacing, not a fixed 254 clocks
-	bool     ReadEVBAlignedStart(std::optional<uint32_t> val = std::nullopt);        // 0x9178 bit 19 (hw agent 2026-11-21, bitfile 0xd6112193): sender starts its send rotation aligned to the clock marker
-	bool     ReadEVBMarkerFill(std::optional<uint32_t> val = std::nullopt);          // 0x9178 bit 20 (hw agent 2026-11-22, bitfile 0xd6112289): if a clock marker does not arrive, the DTC supplies it to its send-window count
-	uint8_t  ReadEVBMissingClockMarkerCount(std::optional<uint32_t> val = std::nullopt);  // 0x9178 [31:24], read-only (hw agent 2026-11-22, bitfile 0xd6112289): clock markers found missing since SoftReset, saturates at 255
-	bool     ReadEVBDeepPrefetch(std::optional<uint32_t> val = std::nullopt);        // 0x9178 bit 21 (hw agent 2026-11-23, bitfile 0xd6112399): sender stages the next window's words ahead (up to 832 instead of 352)
+	void     SetEVBLocalChunkCap(uint16_t words);                                             // [15:0]; upper half kept
+	bool     ReadEVBSecondCreditRead(std::optional<uint32_t> val = std::nullopt);             // 0x9178 bit 16 (hw agent 2026-11-19): sender reads its send credit again inside its window when it has run out
+	void     SetEVBSecondCreditRead(bool enable);                                             // 0x9178 bit 16; all other bits kept
+	uint32_t ReadEVBLocalChunkCapRegister();                                                  // 0x9178 raw
+	bool     ReadEVBShortLastFrame(std::optional<uint32_t> val = std::nullopt);               // 0x9178 bit 17 (hw agent 2026-11-20, bitfile 0xd6112095): a data frame that no longer fits the end of the sender's window is cut to what fits and sent
+	bool     ReadEVBMeasuredWindow(std::optional<uint32_t> val = std::nullopt);               // 0x9178 bit 18 (hw agent 2026-11-20, bitfile 0xd6112095): sender times its window from the measured clock marker spacing, not a fixed 254 clocks
+	bool     ReadEVBAlignedStart(std::optional<uint32_t> val = std::nullopt);                 // 0x9178 bit 19 (hw agent 2026-11-21, bitfile 0xd6112193): sender starts its send rotation aligned to the clock marker
+	bool     ReadEVBMarkerFill(std::optional<uint32_t> val = std::nullopt);                   // 0x9178 bit 20 (hw agent 2026-11-22, bitfile 0xd6112289): if a clock marker does not arrive, the DTC supplies it to its send-window count
+	uint8_t  ReadEVBMissingClockMarkerCount(std::optional<uint32_t> val = std::nullopt);      // 0x9178 [31:24], read-only (hw agent 2026-11-22, bitfile 0xd6112289): clock markers found missing since SoftReset, saturates at 255
+	bool     ReadEVBDeepPrefetch(std::optional<uint32_t> val = std::nullopt);                 // 0x9178 bit 21 (hw agent 2026-11-23, bitfile 0xd6112399): sender stages the next window's words ahead (up to 832 instead of 352)
 	uint32_t ReadEVBMissingClockMarkerCountFull(std::optional<uint32_t> val = std::nullopt);  // 0x92BC [31:0], read-only (hw agent 2026-11-23, bitfile 0xd6112399): clock markers found missing since SoftReset, does not saturate in a run
-	uint16_t ReadEVBMarkerDelay(std::optional<uint32_t> val = std::nullopt);         // 0x92B8 [8:0] (hw agent 2026-11-24): clock marker delay in 5 ns steps, 0 to 300; replaces 0x915C [7:0], which now reads 0
-	uint16_t ReadEVBPlanningGap(std::optional<uint32_t> val = std::nullopt);         // 0x92C4 [9:0] (hw agent 2026-11-24): clock marker gap the EVB sender plans with, in 10GbE transmit clocks, reset 254
-	uint16_t SetEVBPlanningGap(uint16_t planningGap);                                // 0x92C4 [9:0]; returns the gap read back; takes effect at the next SoftReset
-	uint16_t SetEVBMarkerDelay(uint16_t markerDelay);                                // 0x92B8 [8:0]; returns the delay read back (a value above 300 is stored as 300)
-	uint8_t  ReadEVBMarkersPerSendWindow(std::optional<uint32_t> val = std::nullopt);  // 0x9178 [23:22] (hw agent 2026-11-24): returns the number of clock markers per send window: field 0 = 4, 1 = 3, 2 = 2, 3 = 1
-	uint32_t SetEVBLocalChunkCapRegister(uint32_t value);                          // 0x9178 whole word; returns the value read back
-	uint32_t ReadEVBRemoteChunkControl(std::optional<uint32_t> val = std::nullopt);  // 0x917C raw
+	uint16_t ReadEVBMarkerDelay(std::optional<uint32_t> val = std::nullopt);                  // 0x92B8 [8:0] (hw agent 2026-11-24): clock marker delay in 5 ns steps, 0 to 300; replaces 0x915C [7:0], which now reads 0
+	uint16_t ReadEVBPlanningGap(std::optional<uint32_t> val = std::nullopt);                  // 0x92C4 [9:0] (hw agent 2026-11-24): clock marker gap the EVB sender plans with, in 10GbE transmit clocks, reset 254
+	uint16_t SetEVBPlanningGap(uint16_t planningGap);                                         // 0x92C4 [9:0]; returns the gap read back; takes effect at the next SoftReset
+	uint16_t SetEVBMarkerDelay(uint16_t markerDelay);                                         // 0x92B8 [8:0]; returns the delay read back (a value above 300 is stored as 300)
+	uint8_t  ReadEVBMarkersPerSendWindow(std::optional<uint32_t> val = std::nullopt);         // 0x9178 [23:22] (hw agent 2026-11-24): returns the number of clock markers per send window: field 0 = 4, 1 = 3, 2 = 2, 3 = 1
+	uint32_t SetEVBLocalChunkCapRegister(uint32_t value);                                     // 0x9178 whole word; returns the value read back
+	uint32_t ReadEVBRemoteChunkControl(std::optional<uint32_t> val = std::nullopt);           // 0x917C raw
+
+	// Whole-register values for the DTC FE Interface EVB status lines, link-7 reset checks and
+	// bitfile-dependent decoding (the FE Interface decodes the bits it reports)
+	uint32_t ReadDesignDateRaw(std::optional<uint32_t> val = std::nullopt);  // bitfile build date code
+	uint32_t ReadControlRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadSERDESLoopbackEnableRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadSERDESResetRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadSERDESPLLLockedRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadSERDESResetDoneRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadSERDESRXCDRLockStatusRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadEVBConfigurationRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadEVBResendCountRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadEVBRefusedFirst0Raw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadEVBRefusedFirst1Raw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadEVBRefusedFirst2Raw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadEVBRefusedLast0Raw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadEVBRxBadEndRaw(std::optional<uint32_t> val = std::nullopt);  // decode with DecodeEVBRxBadEnd and ReadDesignDateRaw
+	uint32_t ReadEVBTxRewindDiagRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadEVBPatternWatchRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadEVBRxPosGapRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadEVBRxRepeatRefusalRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadEVBRefusedLast1Raw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadJitterAttenuatorCSRRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadEventBuilderErrorFlagsRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadFireflyCSRRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadCFOLinkHeartbeatCountRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadCFOHeartbeatForwardedCountRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadCFOHeartbeatCRCFailCountRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadCFOHeartbeatParseIncompleteCountRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadCFOLinkEventWindowMarkerCountRaw(std::optional<uint32_t> val = std::nullopt);
+	void     SetEVBLinkSERDESReset(bool assertReset);       // bit 7 = EVB 10GbE link 7 reset level; read-modify-write, bits 6:0 are live ROC-link resets
+	void     SetDoForceExternalCFOSampleEdge(bool enable);  // Control bit 6 (register map: Do Force External CFO Sample Edge); read-modify-write
+	void     SetCFOLinkIDelayTap(uint8_t tapValue);         // CFO link register: write the IDELAY tap [7:3] (bits [11:3] cleared first), then pulse the load bit 8 for 1 ms
 	// EVB3 TX packet history (0x925C status, 0x91F0 readback; hw agent 2026-10-13).  The log records every
 	// 10GbE TX packet until a peer requests a retransmission, then freezes: the entries around the peer's
 	// last-acknowledged sequence number show what was on the wire when the drop happened.
@@ -1337,13 +1369,13 @@ class DTC_Registers : public CFOandDTC_Registers
 		uint16_t episodes{0};            ///< [30:16]
 		uint16_t slotClears{0};          ///< [15:0]
 	};
-	uint32_t      ReadEVBSlotHealthRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadEVBSlotHealthRaw(std::optional<uint32_t> val = std::nullopt);
 	/// 0x927C (read-only, SoftReset clear): [31:24] rewinds refused by this sender's DDR ring (must be 0,
 	/// stops at 0xff), [19:0] ring acknowledged index at the latest refusal
-	uint32_t      ReadEVBLatestRewindRefusalRaw();
+	uint32_t       ReadEVBLatestRewindRefusalRaw();
 	static uint8_t EVBRewindsRefusedCount(uint32_t raw) { return static_cast<uint8_t>(raw >> 24); }
-	EVBSlotHealth ReadEVBSlotHealth();
-	std::string   FormatEVBSlotHealthText(const EVBSlotHealth& health, const std::string& indent);
+	EVBSlotHealth  ReadEVBSlotHealth();
+	std::string    FormatEVBSlotHealthText(const EVBSlotHealth& health, const std::string& indent);
 	/// 0x9264 EVB_RX_BAD_END (read-only, SoftReset clear): received frames that ended badly.  The layout depends
 	/// on the bitfile (hw agent 2026-11-09): after 0xd6110995 the old bad-end count [30:16] is split into the
 	/// bad end word count [30:24] and the count of whole, correct frames refused because they were not the next
