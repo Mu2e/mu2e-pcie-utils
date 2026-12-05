@@ -8196,6 +8196,173 @@ void DTCLib::DTC_Registers::SetEVBRemoteChunkControl(uint32_t value)
 	WriteRegister_(value, DTC_Register_EVBRemoteChunkControl);
 }  // end SetEVBRemoteChunkControl()
 
+// Whole-register values for the DTC FE Interface status lines and link-7 reset checks
+uint32_t DTCLib::DTC_Registers::ReadDesignDateRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(CFOandDTC_Register_DesignDate);
+}  // end ReadDesignDateRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadControlRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(CFOandDTC_Register_Control);
+}  // end ReadControlRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadSERDESLoopbackEnableRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(CFOandDTC_Register_SERDES_LoopbackEnable);
+}  // end ReadSERDESLoopbackEnableRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadSERDESResetRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(CFOandDTC_Register_SERDES_Reset);
+}  // end ReadSERDESResetRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadSERDESPLLLockedRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(CFOandDTC_Register_SERDES_PLLLocked);
+}  // end ReadSERDESPLLLockedRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadSERDESResetDoneRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(CFOandDTC_Register_SERDES_ResetDone);
+}  // end ReadSERDESResetDoneRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadSERDESRXCDRLockStatusRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_SERDES_RXCDRLockStatus);
+}  // end ReadSERDESRXCDRLockStatusRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadEVBConfigurationRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_EVBConfiguration);
+}  // end ReadEVBConfigurationRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadEVBResendCountRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_EVBResendCount);
+}  // end ReadEVBResendCountRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadEVBRefusedFirst0Raw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_EVBRefusedFirst0);
+}  // end ReadEVBRefusedFirst0Raw()
+
+uint32_t DTCLib::DTC_Registers::ReadEVBRefusedFirst1Raw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_EVBRefusedFirst1);
+}  // end ReadEVBRefusedFirst1Raw()
+
+uint32_t DTCLib::DTC_Registers::ReadEVBRefusedFirst2Raw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_EVBRefusedFirst2);
+}  // end ReadEVBRefusedFirst2Raw()
+
+uint32_t DTCLib::DTC_Registers::ReadEVBRefusedLast0Raw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_EVBRefusedLast0);
+}  // end ReadEVBRefusedLast0Raw()
+
+uint32_t DTCLib::DTC_Registers::ReadEVBRxBadEndRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_EVBRxBadEnd);
+}  // end ReadEVBRxBadEndRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadEVBTxRewindDiagRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_EVBTxRewindDiag);
+}  // end ReadEVBTxRewindDiagRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadEVBPatternWatchRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_EVBPatternWatch);
+}  // end ReadEVBPatternWatchRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadEVBRxPosGapRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_EVBRxPosGap);
+}  // end ReadEVBRxPosGapRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadEVBRxRepeatRefusalRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_EVBRxRepeatRefusal);
+}  // end ReadEVBRxRepeatRefusalRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadEVBRefusedLast1Raw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_EVBRefusedLast1);
+}  // end ReadEVBRefusedLast1Raw()
+
+uint32_t DTCLib::DTC_Registers::ReadJitterAttenuatorCSRRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_JitterAttenuatorCSR);
+}  // end ReadJitterAttenuatorCSRRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadEventBuilderErrorFlagsRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_EventBuilderErrorFlags);
+}  // end ReadEventBuilderErrorFlagsRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadFireflyCSRRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(CFOandDTC_Register_FireFlyControlStatus);
+}  // end ReadFireflyCSRRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadCFOLinkHeartbeatCountRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_CFOTXHeartbeatPacketCount_Link5);
+}  // end ReadCFOLinkHeartbeatCountRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadCFOHeartbeatForwardedCountRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_CFOHeartbeatForwardedCount);
+}  // end ReadCFOHeartbeatForwardedCountRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadCFOHeartbeatCRCFailCountRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_CFOHeartbeatCRCFailCount);
+}  // end ReadCFOHeartbeatCRCFailCountRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadCFOHeartbeatParseIncompleteCountRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_CFOHeartbeatParseIncompleteCount);
+}  // end ReadCFOHeartbeatParseIncompleteCountRaw()
+
+uint32_t DTCLib::DTC_Registers::ReadCFOLinkEventWindowMarkerCountRaw(std::optional<uint32_t> val)
+{
+	return val.has_value() ? *val : ReadRegister_(DTC_Register_CFOTXEventWindowMarkerCount_Link6);
+}  // end ReadCFOLinkEventWindowMarkerCountRaw()
+
+/// @brief Hold (true) or release (false) the EVB 10GbE link 7 reset level, SERDES reset bit 7.
+///        Read-modify-write: bits 6:0 are live ROC-link resets.  SoftReset also clears it.
+void DTCLib::DTC_Registers::SetEVBLinkSERDESReset(bool assertReset)
+{
+	std::bitset<32> data = ReadRegister_(CFOandDTC_Register_SERDES_Reset);
+	data[7]              = assertReset;
+	WriteRegister_(data.to_ulong(), CFOandDTC_Register_SERDES_Reset);
+}  // end SetEVBLinkSERDESReset()
+
+/// @brief Set Control bit 6 (register map: Do Force External CFO Sample Edge), other bits kept.
+void DTCLib::DTC_Registers::SetDoForceExternalCFOSampleEdge(bool enable)
+{
+	std::bitset<32> data = ReadRegister_(CFOandDTC_Register_Control);
+	data[6]              = enable;
+	WriteRegister_(data.to_ulong(), CFOandDTC_Register_Control);
+}  // end SetDoForceExternalCFOSampleEdge()
+
+/// @brief Load a CFO link IDELAY tap (0-31): write the tap to the CFO link register [7:3] (bits [11:3]
+///        cleared first), then pulse the load bit 8 high for 1 ms.
+void DTCLib::DTC_Registers::SetCFOLinkIDelayTap(uint8_t tapValue)
+{
+	uint32_t cfoLinkRegister = ReadRegister_(DTC_Register_CFOLinkErrorFlags);
+	cfoLinkRegister          = (cfoLinkRegister & ~(0x1FFu << 3)) | ((tapValue & 0x1Fu) << 3);
+	WriteRegister_(cfoLinkRegister, DTC_Register_CFOLinkErrorFlags);
+	cfoLinkRegister |= (1u << 8);
+	WriteRegister_(cfoLinkRegister, DTC_Register_CFOLinkErrorFlags);
+	usleep(1000);
+	cfoLinkRegister &= ~(1u << 8);
+	WriteRegister_(cfoLinkRegister, DTC_Register_CFOLinkErrorFlags);
+}  // end SetCFOLinkIDelayTap()
+
 DTCLib::DTC_Registers::EVBTxHistoryEntry DTCLib::DTC_Registers::DecodeEVBTxHistoryEntry(uint32_t raw)
 {
 	EVBTxHistoryEntry entry;
