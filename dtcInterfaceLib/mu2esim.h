@@ -152,12 +152,12 @@ class mu2esim
 	std::unordered_map<uint16_t /* DTC address */, uint32_t /* DTC data */> registers_;
 	std::unordered_map<DTCLib::DTC_Link_ID,
 	                   std::unordered_map<uint16_t /* ROC address*/, uint16_t /* ROC data*/>>
-	         rocRegisters_;
+	    rocRegisters_;
 
 	/// Simulated ROC register that acts like a temperature sensor, in units of 0.01 degC:
 	/// every read moves it by a small random step (a random walk); a write sets it.
-	static constexpr uint16_t fakeTemperatureRocAddress_ = 1000;
-	static constexpr uint16_t fakeTemperatureStartValue_ = 2500;
+	static constexpr uint16_t fakeTemperatureRocAddress_   = 1000;
+	static constexpr uint16_t fakeTemperatureStartValue_   = 2500;
 	static constexpr uint16_t fakeTemperatureMinimumValue_ = 1500;
 	static constexpr uint16_t fakeTemperatureMaximumValue_ = 3500;
 	static constexpr int      fakeTemperatureMaximumStep_  = 5;

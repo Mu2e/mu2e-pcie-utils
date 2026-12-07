@@ -115,12 +115,12 @@ enum DTC_Register : uint16_t
 	// 0x9280 Reserved
 	// 0x9290 Reserved
 	// 0x92A0 Reserved
-	DTC_Register_TXPRBSControl = 0x92B0,
-	DTC_Register_RXPRBSControl = 0x92B4,
-	DTC_Register_EVBMarkerDelay = 0x92B8,  // [8:0] clock marker delay in 5 ns steps, 0 to 300 (larger is stored as 300); moved here from 0x915C [7:0] (hw agent 2026-11-24)
-	DTC_Register_EVBMissingClockMarkerCount = 0x92BC,  // [31:0] read-only: clock markers this DTC found missing since SoftReset (hw agent 2026-11-23, bitfile 0xd6112399)
+	DTC_Register_TXPRBSControl               = 0x92B0,
+	DTC_Register_RXPRBSControl               = 0x92B4,
+	DTC_Register_EVBMarkerDelay              = 0x92B8,  // [8:0] clock marker delay in 5 ns steps, 0 to 300 (larger is stored as 300); moved here from 0x915C [7:0] (hw agent 2026-11-24)
+	DTC_Register_EVBMissingClockMarkerCount  = 0x92BC,  // [31:0] read-only: clock markers this DTC found missing since SoftReset (hw agent 2026-11-23, bitfile 0xd6112399)
 	DTC_Register_EventModeLookupTableControl = 0x92C0,
-	DTC_Register_EVBPlanningGap = 0x92C4,  // [9:0] gap between clock markers that the EVB sender plans its send window with, in 10GbE transmit clocks (6.206 ns), reset 254; kept through SoftReset, takes effect at the next SoftReset (hw agent 2026-11-24)
+	DTC_Register_EVBPlanningGap              = 0x92C4,  // [9:0] gap between clock markers that the EVB sender plans its send window with, in 10GbE transmit clocks (6.206 ns), reset 254; kept through SoftReset, takes effect at the next SoftReset (hw agent 2026-11-24)
 	// 0x92C8-0x92EC Reserved
 	DTC_Register_DD3TestRegister = 0x92F0,
 	// 0x92F4 Reserved
@@ -1281,24 +1281,24 @@ class DTC_Registers : public CFOandDTC_Registers
 	uint32_t    ReadEVBHighLevelCounters3(std::optional<uint32_t> val = std::nullopt);  // 0x920C raw
 	// EVB3 self-chunk cap (0x9178) and stall-time counters (0x9210-0x9228)
 	uint16_t ReadEVBLocalChunkCap(std::optional<uint32_t> val = std::nullopt);
-	void     SetEVBLocalChunkCap(uint16_t words);                                    // [15:0]; upper half kept
-	bool     ReadEVBSecondCreditRead(std::optional<uint32_t> val = std::nullopt);    // 0x9178 bit 16 (hw agent 2026-11-19): sender reads its send credit again inside its window when it has run out
-	void     SetEVBSecondCreditRead(bool enable);                                    // 0x9178 bit 16; all other bits kept
-	uint32_t ReadEVBLocalChunkCapRegister();                                         // 0x9178 raw
-	bool     ReadEVBShortLastFrame(std::optional<uint32_t> val = std::nullopt);      // 0x9178 bit 17 (hw agent 2026-11-20, bitfile 0xd6112095): a data frame that no longer fits the end of the sender's window is cut to what fits and sent
-	bool     ReadEVBMeasuredWindow(std::optional<uint32_t> val = std::nullopt);      // 0x9178 bit 18 (hw agent 2026-11-20, bitfile 0xd6112095): sender times its window from the measured clock marker spacing, not a fixed 254 clocks
-	bool     ReadEVBAlignedStart(std::optional<uint32_t> val = std::nullopt);        // 0x9178 bit 19 (hw agent 2026-11-21, bitfile 0xd6112193): sender starts its send rotation aligned to the clock marker
-	bool     ReadEVBMarkerFill(std::optional<uint32_t> val = std::nullopt);          // 0x9178 bit 20 (hw agent 2026-11-22, bitfile 0xd6112289): if a clock marker does not arrive, the DTC supplies it to its send-window count
-	uint8_t  ReadEVBMissingClockMarkerCount(std::optional<uint32_t> val = std::nullopt);  // 0x9178 [31:24], read-only (hw agent 2026-11-22, bitfile 0xd6112289): clock markers found missing since SoftReset, saturates at 255
-	bool     ReadEVBDeepPrefetch(std::optional<uint32_t> val = std::nullopt);        // 0x9178 bit 21 (hw agent 2026-11-23, bitfile 0xd6112399): sender stages the next window's words ahead (up to 832 instead of 352)
+	void     SetEVBLocalChunkCap(uint16_t words);                                             // [15:0]; upper half kept
+	bool     ReadEVBSecondCreditRead(std::optional<uint32_t> val = std::nullopt);             // 0x9178 bit 16 (hw agent 2026-11-19): sender reads its send credit again inside its window when it has run out
+	void     SetEVBSecondCreditRead(bool enable);                                             // 0x9178 bit 16; all other bits kept
+	uint32_t ReadEVBLocalChunkCapRegister();                                                  // 0x9178 raw
+	bool     ReadEVBShortLastFrame(std::optional<uint32_t> val = std::nullopt);               // 0x9178 bit 17 (hw agent 2026-11-20, bitfile 0xd6112095): a data frame that no longer fits the end of the sender's window is cut to what fits and sent
+	bool     ReadEVBMeasuredWindow(std::optional<uint32_t> val = std::nullopt);               // 0x9178 bit 18 (hw agent 2026-11-20, bitfile 0xd6112095): sender times its window from the measured clock marker spacing, not a fixed 254 clocks
+	bool     ReadEVBAlignedStart(std::optional<uint32_t> val = std::nullopt);                 // 0x9178 bit 19 (hw agent 2026-11-21, bitfile 0xd6112193): sender starts its send rotation aligned to the clock marker
+	bool     ReadEVBMarkerFill(std::optional<uint32_t> val = std::nullopt);                   // 0x9178 bit 20 (hw agent 2026-11-22, bitfile 0xd6112289): if a clock marker does not arrive, the DTC supplies it to its send-window count
+	uint8_t  ReadEVBMissingClockMarkerCount(std::optional<uint32_t> val = std::nullopt);      // 0x9178 [31:24], read-only (hw agent 2026-11-22, bitfile 0xd6112289): clock markers found missing since SoftReset, saturates at 255
+	bool     ReadEVBDeepPrefetch(std::optional<uint32_t> val = std::nullopt);                 // 0x9178 bit 21 (hw agent 2026-11-23, bitfile 0xd6112399): sender stages the next window's words ahead (up to 832 instead of 352)
 	uint32_t ReadEVBMissingClockMarkerCountFull(std::optional<uint32_t> val = std::nullopt);  // 0x92BC [31:0], read-only (hw agent 2026-11-23, bitfile 0xd6112399): clock markers found missing since SoftReset, does not saturate in a run
-	uint16_t ReadEVBMarkerDelay(std::optional<uint32_t> val = std::nullopt);         // 0x92B8 [8:0] (hw agent 2026-11-24): clock marker delay in 5 ns steps, 0 to 300; replaces 0x915C [7:0], which now reads 0
-	uint16_t ReadEVBPlanningGap(std::optional<uint32_t> val = std::nullopt);         // 0x92C4 [9:0] (hw agent 2026-11-24): clock marker gap the EVB sender plans with, in 10GbE transmit clocks, reset 254
-	uint16_t SetEVBPlanningGap(uint16_t planningGap);                                // 0x92C4 [9:0]; returns the gap read back; takes effect at the next SoftReset
-	uint16_t SetEVBMarkerDelay(uint16_t markerDelay);                                // 0x92B8 [8:0]; returns the delay read back (a value above 300 is stored as 300)
-	uint8_t  ReadEVBMarkersPerSendWindow(std::optional<uint32_t> val = std::nullopt);  // 0x9178 [23:22] (hw agent 2026-11-24): returns the number of clock markers per send window: field 0 = 4, 1 = 3, 2 = 2, 3 = 1
-	uint32_t SetEVBLocalChunkCapRegister(uint32_t value);                          // 0x9178 whole word; returns the value read back
-	uint32_t ReadEVBRemoteChunkControl(std::optional<uint32_t> val = std::nullopt);  // 0x917C raw
+	uint16_t ReadEVBMarkerDelay(std::optional<uint32_t> val = std::nullopt);                  // 0x92B8 [8:0] (hw agent 2026-11-24): clock marker delay in 5 ns steps, 0 to 300; replaces 0x915C [7:0], which now reads 0
+	uint16_t ReadEVBPlanningGap(std::optional<uint32_t> val = std::nullopt);                  // 0x92C4 [9:0] (hw agent 2026-11-24): clock marker gap the EVB sender plans with, in 10GbE transmit clocks, reset 254
+	uint16_t SetEVBPlanningGap(uint16_t planningGap);                                         // 0x92C4 [9:0]; returns the gap read back; takes effect at the next SoftReset
+	uint16_t SetEVBMarkerDelay(uint16_t markerDelay);                                         // 0x92B8 [8:0]; returns the delay read back (a value above 300 is stored as 300)
+	uint8_t  ReadEVBMarkersPerSendWindow(std::optional<uint32_t> val = std::nullopt);         // 0x9178 [23:22] (hw agent 2026-11-24): returns the number of clock markers per send window: field 0 = 4, 1 = 3, 2 = 2, 3 = 1
+	uint32_t SetEVBLocalChunkCapRegister(uint32_t value);                                     // 0x9178 whole word; returns the value read back
+	uint32_t ReadEVBRemoteChunkControl(std::optional<uint32_t> val = std::nullopt);           // 0x917C raw
 	// EVB3 TX packet history (0x925C status, 0x91F0 readback; hw agent 2026-10-13).  The log records every
 	// 10GbE TX packet until a peer requests a retransmission, then freezes: the entries around the peer's
 	// last-acknowledged sequence number show what was on the wire when the drop happened.
@@ -1337,13 +1337,13 @@ class DTC_Registers : public CFOandDTC_Registers
 		uint16_t episodes{0};            ///< [30:16]
 		uint16_t slotClears{0};          ///< [15:0]
 	};
-	uint32_t      ReadEVBSlotHealthRaw(std::optional<uint32_t> val = std::nullopt);
+	uint32_t ReadEVBSlotHealthRaw(std::optional<uint32_t> val = std::nullopt);
 	/// 0x927C (read-only, SoftReset clear): [31:24] rewinds refused by this sender's DDR ring (must be 0,
 	/// stops at 0xff), [19:0] ring acknowledged index at the latest refusal
-	uint32_t      ReadEVBLatestRewindRefusalRaw();
+	uint32_t       ReadEVBLatestRewindRefusalRaw();
 	static uint8_t EVBRewindsRefusedCount(uint32_t raw) { return static_cast<uint8_t>(raw >> 24); }
-	EVBSlotHealth ReadEVBSlotHealth();
-	std::string   FormatEVBSlotHealthText(const EVBSlotHealth& health, const std::string& indent);
+	EVBSlotHealth  ReadEVBSlotHealth();
+	std::string    FormatEVBSlotHealthText(const EVBSlotHealth& health, const std::string& indent);
 	/// 0x9264 EVB_RX_BAD_END (read-only, SoftReset clear): received frames that ended badly.  The layout depends
 	/// on the bitfile (hw agent 2026-11-09): after 0xd6110995 the old bad-end count [30:16] is split into the
 	/// bad end word count [30:24] and the count of whole, correct frames refused because they were not the next
