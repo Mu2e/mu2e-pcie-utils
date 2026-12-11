@@ -11,7 +11,7 @@
 #ifdef __KERNEL__
 #include <asm/ioctl.h>     // _IOWR
 #include <linux/utsname.h> /* uname */
-#include "trace.h"
+#include "TRACE/trace.h"
 #define _trace_hash(str) trace_name_hash(str)
 #else
 #include <stdint.h>     // uint16_t
@@ -21,7 +21,7 @@
 #include <unistd.h>      // sysconf
 
 #ifndef __CLING__
-#include "trace.h"
+#include "TRACE/trace.h"
 #define _trace_hash(str) trace_name_hash(str)
 #else
 #define _trace_hash(x) x[0]
