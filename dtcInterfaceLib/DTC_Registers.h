@@ -558,6 +558,8 @@ class DTC_Registers : public CFOandDTC_Registers
 	void               SetResequenceNonNullEvents(bool enable);
 	bool               ReadAutoGenDRPPerLink(DTC_Link_ID const& link, std::optional<uint32_t> val = std::nullopt);
 	void               SetAutoGenDRPPerLink(DTC_Link_ID const& link, bool enable);
+	bool               ReadDCSOnlyLink(DTC_Link_ID const& link, std::optional<uint32_t> val = std::nullopt);
+	void               SetDCSOnlyLink(DTC_Link_ID const& link, bool enable);
 	RegisterFormatter  FormatLinkEnable();
 
 	// SERDES Reset Register
