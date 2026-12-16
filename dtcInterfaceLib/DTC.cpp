@@ -2883,14 +2883,14 @@ uint16_t DTCLib::DTC::ReadROCRegister(const DTC_Link_ID& link, const uint16_t ad
 						   << "address=" << replytmp.first << " != " << address << ". Corrupt ROC response?" << __E__;
 					ss << "\n\nIf interpreting as a DTC_DCSReplyPacket, here is the data: \n"
 					   << reply->toJSON();
-					__SS_THROW__;
+					__SS_ONLY_THROW__;  // reported once, by the caller that handles the failed read
 				}
 			}
 		}
 		catch (const std::exception& e)
 		{
 			__SS__ << "Failure attempting to read a ROC register at link " << static_cast<int>(link) << " address 0x" << std::hex << static_cast<int>(address) << ". Exception caught: " << e.what() << __E__;
-			__SS_THROW__;
+			__SS_ONLY_THROW__;  // reported once, by the caller that handles the failed read
 		}
 
 		// if here then software received no response from DTC, try a software re-init to realign DMA pointers
@@ -2914,7 +2914,7 @@ uint16_t DTCLib::DTC::ReadROCRegister(const DTC_Link_ID& link, const uint16_t ad
 		__COUT_ERR__ << otsStyleStackTrace();
 	}
 
-	__SS_THROW__;
+	__SS_ONLY_THROW__;  // reported once, by the caller that handles the failed read
 }  // end ReadROCRegister()
 
 bool DTCLib::DTC::WriteROCRegister(const DTC_Link_ID& link, const uint16_t address, const uint16_t data, bool requestAck, int ack_tmo_ms)
