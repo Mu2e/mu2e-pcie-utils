@@ -1329,6 +1329,37 @@ void DTCLib::DTC_Registers::SetAutoGenDRPPerLink(DTC_Link_ID const& link, bool e
 }
 
 /// <summary>
+/// Read the DCS-only mode bit of a ROC link (bits [31:26], one bit per ROC link).
+/// A DCS-only link answers DCS requests, but gets no heartbeats, event window markers or
+/// data requests, and the data readout does not wait for it.
+/// </summary>
+/// <param name="link">ROC link to read</param>
+/// <returns>true if the link is in DCS-only mode</returns>
+bool DTCLib::DTC_Registers::ReadDCSOnlyLink(DTC_Link_ID const& link, std::optional<uint32_t> val)
+{
+	std::bitset<32> dataSet = val.has_value() ? *val : ReadRegister_(CFOandDTC_Register_LinkEnable);
+	return dataSet[link + 26];
+}
+/// <summary>
+/// Set the DCS-only mode bit of a ROC link.
+/// Enabling also sets the link TX and RX enable bits (needed for DCS) in the same write,
+/// so a link is never enabled without its DCS-only bit (which could send it data requests).
+/// </summary>
+/// <param name="link">ROC link to set</param>
+/// <param name="enable">true for DCS-only mode</param>
+void DTCLib::DTC_Registers::SetDCSOnlyLink(DTC_Link_ID const& link, bool enable)
+{
+	std::bitset<32> data = ReadRegister_(CFOandDTC_Register_LinkEnable);
+	data[link + 26] = enable;
+	if (enable)
+	{
+		data[link] = true;      // TX enable
+		data[link + 8] = true;  // RX enable
+	}
+	WriteRegister_(data.to_ulong(), CFOandDTC_Register_LinkEnable);
+}
+
+/// <summary>
 /// Formats the register's current value for register dumps
 /// </summary>
 /// <returns>RegisterFormatter object containing register information</returns>
@@ -1361,6 +1392,11 @@ DTCLib::RegisterFormatter DTCLib::DTC_Registers::FormatLinkEnable()
 	{
 		form.vals.push_back(std::string("Auto-Gen DRP Link ") + std::to_string(r) + ": [" +
 							(ReadAutoGenDRPPerLink(r, form.value) ? "x" : ".") + "]");
+	}
+	for (auto r : DTC_ROC_Links)
+	{
+		form.vals.push_back(std::string("DCS-only Link ") + std::to_string(r) + ": [" +
+							(ReadDCSOnlyLink(r, form.value) ? "x" : ".") + "]");
 	}
 	return form;
 }
